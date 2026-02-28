@@ -1,4 +1,4 @@
-import org.example.VierGewinnt;
+import org.example.game.VierGewinnt;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -172,6 +172,13 @@ public class VierGewinntTest {
         setzeSpielstein(0, 3, steinSpieler1);
         boolean result = kevin.isEinerGewinner();
         Assertions.assertFalse(result);
+    }
+
+    @Test
+    public void displayTest(){
+        setzeSpielstein(3, 0, steinSpieler1);
+        setzeSpielstein(2, 0, steinSpieler2);
+        kevin.displaySpielfeld();
     }
 
     public void setzeSpielstein(int spalte, int zeile, String wert){
