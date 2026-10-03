@@ -2,23 +2,57 @@ package org.example.datastructures;
 
 public class Liste {
 
-    public Knoten startKnoten;
-    public Knoten endKnoten;
+    public Knoten start;
+    public Knoten ende;
 
     public Liste(){
-        startKnoten = null;
-        endKnoten = null;
+        start = null;
+        ende = null;
     }
 
-    //TODO: diese Methoden implementieren
-    public void addNode(int value){
-         Knoten neuerKnoten = new Knoten(value);
+    public void add(int value){
+        Knoten neuerKnoten = new Knoten(value);
+        if(start == null) {
+            neuerKnoten.nodeVorgaenger = null;
+            neuerKnoten.nodeNachfolger = null;
+            start = neuerKnoten;
+            ende = neuerKnoten;
+        } else {
+            ende.nodeNachfolger = neuerKnoten;
+            neuerKnoten.nodeVorgaenger = ende;
+            neuerKnoten.nodeNachfolger = null;
+            ende = neuerKnoten;
+        }
     }
-    public boolean removeNode(){
+
+    public boolean removeNode() {
+        if (start == null) {
+            return false; // Liste ist leer
+        }
+
+        if (start == ende) {
+            // Nur ein Knoten in der Liste
+            start = null;
+            ende = null;
+        } else {
+            // Letzten Knoten entfernen
+            ende = ende.nodeVorgaenger;
+            ende.nodeNachfolger = null;
+        }
+        return true;
+    }
+
+    public boolean searchNode(int searchedValue) {
+        Knoten aktuellerKnoten = start;
+
+        while (aktuellerKnoten != null) {
+            if (aktuellerKnoten.value == searchedValue) {
+                return true;
+            }
+
+            aktuellerKnoten = aktuellerKnoten.nodeNachfolger;
+        }
         return false;
-    }
-    public int searchNode(){
-        return 69;
     }
 
     private static class Knoten {
